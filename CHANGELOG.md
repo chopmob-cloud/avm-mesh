@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.13.7 -- the first release that actually contains the AC2 consent binding
+
+`avm_mesh.ac2` and `avm_mesh.txn_consent` merged to `main` on 2026-11-17 at 15:44Z, thirteen hours
+after 0.13.6 was built at 02:09Z. Nothing was wrong with either artefact; the release simply predates
+the code. The consequence was still a defect for anyone installing: every 0.13.6 wheel and sdist on the
+index lacks both modules and declares no `[ac2]` extra, so the documented
+`pip install "avm-mesh[ac2]"` succeeded and then `from avm_mesh.ac2 import verify_consent` raised
+`ModuleNotFoundError`. This release closes that gap.
+
+Measured on the published 0.13.6 wheel before cutting this version, rather than inferred from the
+repository: `ac2.py` MISSING, `txn_consent.py` MISSING, `Provides-Extra: ac2` absent. A clean venv
+installing `avm-mesh` plus `avm-ac2` from the index reported `avm_mesh.ac2: MISSING` and
+`avm_ac2: present`, which is the asymmetry the release fixes.
+
+Content: no module under `src/avm_mesh/` changed except `__version__`. The AC2 modules are byte-identical
+to the ones already on `main`; this release only carries them to the index, and adds the `[ac2]` extra
+(`cryptography>=42`) that `main` already declared.
+
+Test counts in the README move to 619 portable with 0 skipped, 622 collected, three signer checks
+deselected. The previous figures (580/583) were the counts at 0.13.6 and had not been updated when the
+AC2 modules and their tests landed.
+
+Deprecations: none. This is a packaging release, and 0.13.6 remains installable and correct for its own
+contents -- it simply has no AC2.
+
 ## 0.13.6 — the 0.13.5 page told readers to install 0.13.5 when it was published
 
 No module under `src/avm_mesh/` changed here except `__version__`. This release exists because a

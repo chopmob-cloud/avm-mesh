@@ -809,3 +809,13 @@ proof does not attest.
   primitive itself is pinned by real Falcon-1024 KAT vectors.
 
 Licensed under Apache-2.0.
+
+## Related
+
+<!-- related:begin -->
+- [`avm-proofpack`](https://github.com/chopmob-cloud/avm-proofpack): portable, offline-verifiable transaction evidence in Python
+- [`avm-proofpack-ts`](https://github.com/chopmob-cloud/avm-proofpack-ts): the TypeScript port, byte-for-byte compatible on mainnet data
+- [`avm-effectproof`](https://github.com/chopmob-cloud/avm-effectproof): application-effect proofs over Algorand and Voi inner transactions
+- [`avm-ac2`](https://github.com/chopmob-cloud/avm-ac2): AC2 consent bound to an avm-mesh settlement
+- [`avm-algovoi-falcon`](https://github.com/chopmob-cloud/avm-algovoi-falcon): Falcon-1024 keys and post-quantum Algorand accounts
+<!-- related:end -->

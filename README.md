@@ -696,19 +696,22 @@ independent. That is what the check above is for.
 
 ## Status
 
-**Version `0.13.6`**, published to PyPI as wheel and sdist. It carries 0.13.5's code unchanged and exists
-because a long description is frozen at build time: 0.13.5's own page still told readers to install 0.13.5
-"when it is published". The fix it carries is against `0.13.4`, which compared a load-balanced node label
-when checking independence and so accepted one provider under two hostnames as independent -- Voi's two
-public hostnames send no fingerprint header at all, and 0.13.4 reported that pair as corroborated. 0.13.5
-onwards answer with `independence_state` and refuse the claim; `--declared-independent` records a self-run
-node as an assertion rather than a measurement. Read `corroborated`, never `agreed`.
+**Version `0.13.7`**, published to PyPI as wheel and sdist. It is the first release to ship the AC2
+consent binding: `avm_mesh.ac2` and `avm_mesh.txn_consent`, behind the optional `[ac2]` extra. Those
+modules merged after `0.13.6` was built, so every 0.13.6 wheel on the index lacks them; this release
+closes that gap and changes nothing else.
 
-The portable test gate runs **580 tests with 0 skipped** on both Python 3.12 and Python 3.10.22 (an isolated
+The independence fix still stands. `0.13.4` compared a load-balanced node label when checking independence
+and so accepted one provider under two hostnames as independent -- Voi's two public hostnames send no
+fingerprint header at all, and 0.13.4 reported that pair as corroborated. 0.13.5 onwards answer with
+`independence_state` and refuse the claim; `--declared-independent` records a self-run node as an assertion
+rather than a measurement. Read `corroborated`, never `agreed`.
+
+The portable test gate runs **619 tests with 0 skipped** on both Python 3.12 and Python 3.10.22 (an isolated
 clean-room run: offline install from wheels only, plus the trust-boundary audit and the red-team suite), so
 `Requires-Python: >=3.10` is demonstrated rather than asserted.
 
-583 tests are collected in total. The portable gate deselects three test-only Falcon *signer* checks, which run
+622 tests are collected in total. The portable gate deselects three test-only Falcon *signer* checks, which run
 separately in a signer-enabled environment and pass with `pqcrypto` 0.1.0 — deliberately not a runtime
 dependency. With the fixtures provisioned this Windows host skips six, all of them symlink checks needing a
 platform that can create one (`test_anchor.py` twice, `test_cli_gzip.py`, `test_file_resolver.py` twice,

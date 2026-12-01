@@ -139,10 +139,21 @@ jobs:
         with:
           fetch-depth: 2
       - name: check the head commit is a merge
+        # The escape hatch is honoured here, not merely described: the job fails
+        # closed on a direct push unless the repository variable is set to 1, so
+        # a deliberate emergency can clear the red without disabling the gate.
+        env:
+          AVM_ALLOW_MAIN_PUSH: ${{ vars.AVM_ALLOW_MAIN_PUSH }}
         run: |
           parents=$(git rev-list --parents -n 1 HEAD | wc -w)
           subject=$(git log -1 --format=%s)
           if [ "$parents" -lt 3 ]; then
+            if [ "${AVM_ALLOW_MAIN_PUSH:-}" = "1" ]; then
+              echo "::warning::main moved by a direct push, acknowledged by AVM_ALLOW_MAIN_PUSH=1"
+              echo "head subject: $subject"
+              echo "Unset the repository variable to arm this gate again."
+              exit 0
+            fi
             echo "::error::main moved by a direct push, not a merged pull request."
             echo "head subject: $subject"
             echo ""
